@@ -69,7 +69,11 @@ bool Glyphs(unsigned page, unsigned height, Pixels alpha, float scale) {
     const auto image=Load(QString("page-%1").arg(page,2,10,QChar('0')));
     const bool jp = Japanese(), ruby = jp && page == 4;
     const int width = jp && !ruby ? 1024 : 256;
-    if (image.size()!=QSize(width*4,height*4)) return false;
+    const auto expected = QSize(width*4,height*4);
+    // The Japanese body pages may be supplied at 2x (for example the 8192px
+    // page-02 pack). Keep the native 4x path and downscale the larger sheet.
+    const bool high_resolution = jp && !ruby && image.size() == QSize(width*8,height*8);
+    if (image.size() != expected && !high_resolution) return false;
     const int w=HDFont::PixelBoundary(width,scale), h=HDFont::PixelBoundary(height,scale);
     if (alpha.size()!=size_t(w)*h) return false;
     const auto face=image.scaled(w,h,Qt::IgnoreAspectRatio,Qt::SmoothTransformation)

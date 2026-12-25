@@ -102,6 +102,10 @@ constexpr std::array JapaneseHashes{
     "6afb1c425a8c97703089eceda086dcf5550b85bb789747c6d73d86ca5f1a1105",
     "fc4a3663238fdc344bd62efe08388df0cb33d41e1d0292c030bd3d9eb1b2ddbb"};
 static_assert(JapaneseHashes.size() + LatinPages == FontPages);
+// ACG Chinese JP replaces the official Japanese body page 2 (1024x1024) with
+// the Chinese glyph page. Keep the official hash above and accept this one too.
+constexpr auto ChineseJapaneseBodyHash =
+    "5231957aaae7c09f264b8e1f2aa6e9c18c313794df031f4c8f176ecb6a7c6545";
 
 int Identify(std::span<const std::uint8_t> tiled, unsigned width) {
     if (width == Width) {
@@ -116,6 +120,8 @@ int Identify(std::span<const std::uint8_t> tiled, unsigned width) {
         for (unsigned i = 0; i < JapaneseHashes.size(); ++i)
             if (width == (i == 4 ? 256u : 1024u) && tiled.size() == width * JapaneseHeights[i] / 2 &&
                 hash == JapaneseHashes[i]) return int(LatinPages + i);
+        if (width == 1024u && tiled.size() == 1024u * 1024u / 2 &&
+            hash == ChineseJapaneseBodyHash) return int(LatinPages + 2);
     }
     if (width != Width) return -1;
     // Only the verified page layouts have matching artwork. Other fonts retain native glyphs.

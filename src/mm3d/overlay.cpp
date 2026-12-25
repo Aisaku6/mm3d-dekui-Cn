@@ -1038,7 +1038,7 @@ void Overlay::Draw(vk::CommandBuffer command, vk::Framebuffer framebuffer,
             constexpr PromptText::Entry hint{
                 "Press F1 to access settings", "Appuyez sur F1 pour ouvrir les paramètres",
                 "Pulsa F1 para abrir los ajustes", "Drücke F1, um die Einstellungen zu öffnen",
-                "Premi F1 per aprire le impostazioni", {"F1で設定を開く"}};
+                "Premi F1 per aprire le impostazioni", {"F1 開設定"}};
             auto* hint_font = FanText::Japanese() ? keyboard_font : ImGui::GetFont();
             const char* label=PromptText::Translate(PlayerSettings::boot_text_language.load(),hint).data();
             const float scale=std::clamp(float(height)/720.f,.8f,3.f);
