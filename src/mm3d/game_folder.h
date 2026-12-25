@@ -12,6 +12,8 @@
 
 namespace MM3D::GameFolder {
 inline constexpr auto JapanHash = "661da9d2a316edf7e8ac862067415f1936c36aa09833c396b69f482654465b57";
+inline constexpr auto JapanLegacyHash = "49853033d1a0695ee847e2a217a8e611ed10f0833a3e3052730cb2effbdf177f"; // 2.0 Japanese Rev 1 baseline
+inline constexpr auto ChineseHash = "b253a25f5a520e5e49180df26a146feab7995b639911f89b6ef560bf28e2640c"; // ACG Chinese-patched Japanese Rev 1
 inline constexpr auto EuropeHash = "a26108ef34b49df421cca20eda1b4f38f596ebef9ac6b9c70a64245be055a722";
 inline constexpr auto Hash = "9c756279e3ec00bb9009f92ca2e7b9ec8b1fcdfcd9de057658b209caa24323da";
 inline bool LauncherManaged() {
@@ -137,7 +139,7 @@ inline QString VerifyCartridge(const QString& path, QByteArray& digest) {
         hash.addData(bytes); remaining-=bytes.size();
     }
     digest = hash.result().toHex();
-    if (digest != Hash && digest != EuropeHash && digest != JapanHash)
+    if (digest != Hash && digest != EuropeHash && digest != JapanHash && digest != JapanLegacyHash && digest != ChineseHash)
         return invalid_game();
     return {};
 }
@@ -149,7 +151,7 @@ inline QString ValidateSetup(const QString& user, const QByteArray& digest, bool
         return QStringLiteral("Game setup is incompatible. Keep your saves and prepare a new application folder.");
     if(setup[QStringLiteral("resource_version")].toInt()!=4 ||
        setup[QStringLiteral("layout_version")].toInt()!=9 ||
-       (digest==JapanHash && !QFileInfo::exists(user+QStringLiteral("load/mods/00040000000D6E00/romfs/message/jp/jpj.gmsg"))) ||
+       ((digest == JapanHash || digest == JapanLegacyHash || digest == ChineseHash) && !QFileInfo::exists(user+QStringLiteral("load/mods/00040000000D6E00/romfs/message/jp/jpj.gmsg"))) ||
        (digest==EuropeHash && !QFileInfo::exists(user+QStringLiteral("load/mods/0004000000125600/romfs/message/eu/eui.gmsg"))) ||
        QFileInfo::exists(user+QStringLiteral("setup/resource-upgrade-pending"))) {
         if (needs_upgrade) *needs_upgrade = true;
@@ -162,7 +164,7 @@ inline QString Validate(bool* needs_upgrade = nullptr) {
     QByteArray digest;
     if (auto error = VerifyCartridge(Rom(), digest); !error.isEmpty()) return error;
     if (auto error = ValidateSetup(User(), digest, needs_upgrade); !error.isEmpty()) return error;
-    Region::active_title = digest == JapanHash ? Region::Japan : digest == EuropeHash ? Region::Europe : Region::USA;
+    Region::active_title = (digest == JapanHash || digest == JapanLegacyHash || digest == ChineseHash) ? Region::Japan : digest == EuropeHash ? Region::Europe : Region::USA;
     return {};
 }
 }

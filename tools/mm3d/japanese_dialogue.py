@@ -8,14 +8,14 @@ import classic_localized_text
 from localized_prices import CAPPED
 import single_screen_text as text
 
-ORIGINAL = '462443902d16e69445ed9d3996815472f5033a772400d2eac648377f81922a48'
-CLASSIC = dict(choices=('はい', 'いいえ'), pages=[
-    '{Color:1}セーブ{Color:11}して ゲームを終えます。\n次に始めるとき ファイル名の横に\n光る印がつきます。',
-    'そのファイルを開くと\n同じ場所、同じ時刻、同じ装備で\n冒険を再開できます。',
-    '{Color:1}注意！{Color:11} 再開したあと 石像で\nセーブせずにゲームを終えると\nこの中断データは消えます。',
-    'その場合 時の歌で最後に\nセーブしたときの状態で\n最初の日から始まります。',
-    '{Color:1}セーブ{Color:11}して ゲームを終えますか？'])
-TIMES = ('最初の日の夜', '次の日の朝', '次の日の夜', '最期の日の朝', '最期の日の夜')
+ORIGINAL = 'e8d5ee49589bd2a33cdb3c22241870ddd4b1f8e0523915f49a2fe9532a0d76a0'
+CLASSIC = dict(choices=('是', '否'), pages=[
+    '于此，尔可{Color:1}中断{Color:11}冒险（游戏），\n并将其{Color:1}记录（保存）{Color:11}下来。于铭刻着\n冒险记忆之名旁，光之身影将会显现。',
+    '那便是待下次承接此记录之时，\n适于{Color:1}此地、此刻，以如今之姿{Color:11}，\n能够重新展开冒险的明证。',
+    '{Color:1}警告{Color:11}：再次读取此处记录之后，\n如未经余等记录便行重置，\n留存于此之记录便将遗失……',
+    '{Color:11}彼时尔将再度自最初之日清晨起，\n保持最后以《时之歌》记录时之姿，\n重新踏上旅途。',
+    '要将迄今为止的冒险{Color:1}保存{Color:11}下来并{Color:1}退出{Color:11}吗？'])
+TIMES = ('第一天夜晚', '第二天早晨', '第二天夜晚', '最后的早晨', '最后的夜晚')
 
 
 def messages(data):
@@ -34,13 +34,13 @@ def render(tokens):
 
 
 def controls(mid, source, layout, mode):
-    start = 'セレクトボタン' if mode & 1 else 'スタートボタン'
-    source = source.replace('スタートボタン', start)
+    start = '选择键' if mode & 1 else '开始键'
+    source = source.replace('开始键', start)
     if not layout:
         return source
-    select = 'スタート' if mode & 1 else 'セレクト'
-    camera = '右スティックを押して' if layout == 2 else '{ZL}で'
-    menu = select+'でメニューを開き\n{L}・{R}で'
+    select = '开始键' if mode & 1 else '选择键'
+    camera = '按下右摇杆' if layout == 2 else '{ZL}键'
+    menu = select + '打开菜单\n{L}・{R}选择'
     pages = source.split('\x7f\x02')
 
     def change(page, value, prefix='', suffix='\x7f1'):
@@ -51,43 +51,43 @@ def controls(mid, source, layout, mode):
 
     delay = '\x7f)\n'
     if mid == 0x3e:
-        change(0, menu+'マップを選ぼう。', delay)
-        change(1, '{Dpad}でカーソルを動かし\nフロアを選ぼう。{B}でもどる。')
+        change(0, menu+'查看地图。', delay)
+        change(1, '{Dpad}移动光标，\n选择楼层。{B}返回。')
     elif mid == 0x43:
-        change(0, camera+'かまえ、\n{A}で写す。', delay)
+        change(0, camera+'架起相机，\n{A}拍照。', delay)
     elif mid == 0x4c:
-        change(1, '十字ボタンの右でかまえ\n{A}・{X}・{Y}・{L}・{R}で演奏。\n{B}でやめる。')
+        change(1, '用十字键右拿起乐器，\n{A}・{X}・{Y}・{L}・{R}演奏，\n{B}停止。')
     elif mid == 0x170d:
-        change(0, camera+'かまえる\n{A}で写す。保存は１枚だけ', '\x7f\x01', '\x7f,')
+        change(0, camera+'架起相机\n{A}拍照。只能保存一张', '\x7f\x01', '\x7f,')
     elif mid == 0x78:
-        change(2, menu+'お面を選ぼう。')
-        change(3, '十字ボタンの下でかぶる。\nもう一度押すとはずせます。')
+        change(2, menu+'选择面具。')
+        change(3, '按十字键下戴上面具。\n再按一次可摘下面具。')
     elif mid == 0xff:
-        change(0, 'アイテムを選んで{A}で決定。\n{B}でやめる。', suffix='\x7f+')
+        change(0, '选择道具并按{A}确定。\n按{B}取消。', suffix='\x7f+')
     elif mid == 0x26b:
-        change(1, menu+'アイテムを選ぶのよ。')
-        change(2, '{Stick}でアイテムを選んで\n{X}か{Y}でセット。')
-        change(3, 'Ⅰは{ZL}、Ⅱは{ZR}でセット。' if layout == 2 else
-               'ⅠとⅡにセットするには\n{ZR}を押しながら{X}か{Y}よ。')
-        change(4, '同じ操作で使えるわ。簡単でしょ？')
+        change(1, menu+'选择道具。')
+        change(2, '{Stick}选择道具，\n{X}或{Y}设置。')
+        change(3, 'Ⅰ用{ZL}、Ⅱ用{ZR}设置。' if layout == 2 else
+               '要设置到Ⅰ和Ⅱ，\n按住{ZR}再按{X}或{Y}。')
+        change(4, '同样的操作就能使用。很简单吧？')
     elif mid == 0x270:
-        change(1, menu+'コレクトを選ぶと\n持ち物を確認できるわ。')
+        change(1, menu+'选择收藏就能确认持有物。')
     elif mid == 0x33f:
-        change(4, '{Color:1}じけんメモ{Color:11}でじけんを選ぶと\nくわしい内容を確認できる。')
+        change(4, '{Color:1}事件笔记{Color:11}中选择事件，\n可以确认详细内容。')
     elif mid == 0x9e3:
-        change(0, '写し絵の箱は'+camera+'\nかまえ、{A}で撮ります。', '\x7f\x01', '\x7f)')
+        change(0, '照相机箱'+camera+'\n架起，{A}拍照。', '\x7f\x01', '\x7f)')
     elif mid == 0xe9b:
-        change(0, 'セーブしました。')
+        change(0, '保存完毕。')
     elif mid == 0x1bae:
-        change(0, '持っているルピーと一部の\nアイテムは{Color:1}なくなります{Color:11}。', '\x7f\x01')
+        change(0, '持有的卢比和部分\n道具会{Color:1}消失{Color:11}。', '\x7f\x01')
     elif mid == 0x1d18:
-        change(1, '右下のミニマップは\n'+('左スティックを押すと' if layout == 2 else
-               '{ZR}と'+select+'で')+'\n表示を切りかえられるよ。')
-        change(2, menu+'マップを選ぶゾナ。')
+        change(1, '右下角的小地图\n'+('按下左摇杆' if layout == 2 else
+               '{ZR}+'+select)+'\n可以切换显示。')
+        change(2, menu+'查看地图。')
     elif mid == 0x2056:
-        change(0, '前のセーブから始めたい時は\nゲームを終了して再起動し\nファイルを選んでください。')
+        change(0, '想从上次保存处继续的话\n请结束游戏并重新启动，\n然后选择文件。')
     elif mid == 0x575b:
-        change(0, '名前を入力してください', suffix='\x7f\0')
+        change(0, '请输入名字', suffix='\x7f\0')
     return '\x7f\x02'.join(pages)
 
 
@@ -114,9 +114,9 @@ def price(mid, source, meta, factor, spec):
                 raise ValueError('Japanese price exceeds metadata capacity')
             meta = (meta & ~(1023 << bit)) | (scale(n) << bit)
     if mid == 0x3528:
-        source = source[:4]+'料金はかけ金の'+('２' if factor == 2 else '３')+'倍です。'+source[source.index('\x7f\x01'):]
+        source = '费用是下注金额的'+('２' if factor == 2 else '３')+'倍。'+source[source.index('\x7f\x01'):]
     else:
-        source = re.sub('[０-９]+(?=ルピー)', amount, source)
+        source = re.sub('[０-９]+(?=(?:ルピー|卢比))', amount, source)
         # Map offers use manual full-width spaces before their price column.
         if 0x1d11 <= mid <= 0x1d16:
             source = source.replace('　'*6, '　'*5)
@@ -130,7 +130,7 @@ def ending_credit(result, native, rows):
     blank = '\x7f:\x0b\x7f\x01\x7f\x01'
     if 'Satoru Iwata' not in pages[0] or pages[1:-1] != [blank]*6 or pages[-1] != blank+'\x7f\0':
         raise ValueError('Unexpected Japanese ending credit')
-    pages[4] = blank[:-2] + 'DekUIで遊んでくれてありがとう！' + blank[-2:]
+    pages[4] = blank[:-2] + '感谢游玩DekUI！' + blank[-2:]
     payload = '\x7f\x02'.join(pages).encode('utf-16le')
     struct.pack_into('<II', result, rows[0x562f]+12, len(result), len(payload))
     result.extend(payload)
@@ -156,14 +156,14 @@ def variants(data, native, rows, add):
                 records.append((meta,flags,value.encode('utf-16le')))
         elif mid == 0xc01:
             owl = render(classic_localized_text.tokens(CLASSIC))
-            resume = render([(39,), '聖なる剣を持つ者よ…', (1,), '約束の場所へよくもどった。',
-                             (40,), (49,1), (2,), (39,), 'また冒険を中断したい時は', (1,),
-                             'この石像に話しかけるがよい。', (40,), (49,0), (0,)])
+            resume = render([(39,), '重返约定之地的执圣剑者啊，', (40,), (49,1), (2,), (39,),
+                             '如欲再度中断尔之冒险（游戏），', (1,),
+                             '便向留存相遇之证的余开口吧。', (40,), (49,0), (0,)])
             records.extend([(meta,flags-1,owl.encode('utf-16le')), (meta,flags,resume.encode('utf-16le'))])
         else:
             # Japanese has three rows. The original choice block uses the last two.
             choices = source[source.index('\x7f\x01'):]
             for dest in TIMES:
-                value = render(text.markup('{Color:1}'+dest+'{Color:11}まで時を進めますか？'))
+                value = render(text.markup('要推进到\n{Color:1}'+dest+'{Color:11}吗？'))
                 records.append((meta,flags,(value+choices).encode('utf-16le')))
         add(mid, records)

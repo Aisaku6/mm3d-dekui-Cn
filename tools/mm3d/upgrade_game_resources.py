@@ -19,6 +19,7 @@ MESSAGE_NAMES = ('use.gmsg', 'usf.gmsg', 'uss.gmsg')
 MESSAGE_HASHES = {'use.gmsg': '9ccf0e98960d76b7fb0c72be313a05a9403ddd948444959e49e21d55e5e23fe4', 'usf.gmsg': '651ce22f1687bf70065546aad86e9312307228ed5bf926afc0434633067260de', 'uss.gmsg': '71a6e0a15f43441f6f0076d7f61e98595892af6f48fc23a580b0c34a675b30e2'}
 MESSAGE_PATHS = tuple('load/mods/'+TITLE+'/romfs/message/us/'+n for n in MESSAGE_NAMES)
 JP_TITLE = '00040000000D6E00'
+CHINESE_JP_HASH = 'b253a25f5a520e5e49180df26a146feab7995b639911f89b6ef560bf28e2640c'
 JP_MESSAGE_HASHES = {'jpj.gmsg': 'a6c02148534fcf0ce8f49b6f548ef5dd8f197c228470a7f1ddb65421904a96f3'}
 JP_FOUR_LINE_SONG = '3ad56c7d3ec9b1b68140e678f53cd72175cfcd27d29994e32ea1cb06a9e878b7'
 JP_MESSAGE_PATHS = ('load/mods/'+JP_TITLE+'/romfs/message/jp/jpj.gmsg',)
@@ -219,6 +220,11 @@ def upgrade(root, rom, restoration):
         ready = json.loads(checked(user, READY).read_bytes())
         if ready.get('version') != 1 or ready.get('rom_sha256') != expected_rom:
             raise ValueError('Unrecognized game setup. Existing user data was not replaced.')
+        if expected_rom == CHINESE_JP_HASH:
+            # The ACG Chinese JP ROM has its own text pack. Keep the
+            # installed mod; the official JP resource upgrade would
+            # replace it with Japanese/English text.
+            return
         version = ready.get('resource_version', 1)
         if type(version) is not int or not 1 <= version <= RESOURCE_VERSION:
             raise ValueError('Unsupported resource version; refusing to downgrade or replace user data.')

@@ -18,6 +18,20 @@
       "main_partition_bytes": 650420224,
       "main_partition_sha256": "661da9d2a316edf7e8ac862067415f1936c36aa09833c396b69f482654465b57",
       "description": "Verified decrypted Japanese Rev 1 main partition (CTR-P-AJRJ)."
+    },
+    {
+      "program_id": "00040000000D6E00",
+      "remaster_version": 0,
+      "main_partition_bytes": 654643200,
+      "main_partition_sha256": "b253a25f5a520e5e49180df26a146feab7995b639911f89b6ef560bf28e2640c",
+      "description": "Verified decrypted Chinese-patched Japanese Rev 1 main partition (ACG Chinese)."
+    },
+    {
+      "program_id": "00040000000D6E00",
+      "remaster_version": 0,
+      "main_partition_bytes": 654643200,
+      "main_partition_sha256": "49853033d1a0695ee847e2a217a8e611ed10f0833a3e3052730cb2effbdf177f",
+      "description": "Verified decrypted Japanese Rev 1 main partition (2.0 baseline)."
     }
   ]
 }

@@ -166,7 +166,7 @@ inline constexpr Archive Archives[]{
     {64, 0xc6d53b70fc484414ULL},  // European French
     {128, 0x4b5f75d7f7f90c84ULL}, // European Spanish
     {256, 0x684eef9a14ff8ec4ULL}, // Italian
-    {1, 0x1278b008b97d2290ULL},   // Japanese
+    {1, 0xf658aa30ca1252e5ULL},   // Japanese (ACG Chinese-patched JP archive)
 };
 
 inline const Archive* FindArchive(U32 language) {
@@ -180,9 +180,9 @@ inline Dialogue::Line Localize(Dialogue::Line line, U32 language) {
     if (line.source || Region::TextLanguage(language) == 2)
         return line;
     // Keep the native voice, formatting and regional terms for both greetings.
-    if (line.id == 0x71d)
+    if (Region::TextLanguage(language) != 1 && line.id == 0x71d)
         return {line.id, {}, true, 0x719};
-    if (line.id == 0x71e)
+    if (Region::TextLanguage(language) != 1 && line.id == 0x71e)
         return {line.id, {}, false, 0x736};
     line.text = Dialogue::LocalText(language, line.id);
     return line;
