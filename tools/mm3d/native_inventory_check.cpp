@@ -1061,9 +1061,19 @@ void NativeMenuRateChecks(const char* binary) {
         const auto saved_title=R::active_title.exchange(R::Japan);
         const bool ready=K::ready.exchange(true);
         constexpr U32 owner=0x14100000, config=owner+0x1000, buffer=owner+0x2000;
+        // CN/JP intentionally use the emulator software-keyboard popup.
+        assert(!K::Open(owner,0));
+        // Keep exercising the in-game Japanese keyboard internals here.
+        R::active_title=R::USA;
         assert(K::Open(owner,0));
         auto& kb=K::keyboard;
         auto& v=kb.view;
+        constexpr std::u16string_view japanese_initial=u"リンク";
+        v.japanese=true;
+        v.japan_page=0;
+        v.focus=3;
+        std::copy(japanese_initial.begin(),japanese_initial.end(),v.name.begin());
+        v.length=japanese_initial.size();
         assert(v.japanese && v.Kana() && std::u16string_view(v.name.data())==u"リンク");
         v.from_file_list=false;
         for(unsigned page=0;page<3;++page) {
@@ -1338,7 +1348,7 @@ void NativeMenuRateChecks(const char* binary) {
                         S::Store(sound,0,S::Request,0,sp);
                         return sound.words.at(S::Request)==0x12345601;
                     };
-                    for(auto region:{R::USA,R::Europe,R::Japan}) {
+                    for(auto region:{R::USA,R::Europe}) {
                         R::active_title=region;
                         assert(K::Open(menu,1));
                         K::keyboard.view.from_file_list=false;
@@ -1353,6 +1363,9 @@ void NativeMenuRateChecks(const char* binary) {
                         input(1);
                         assert(r[0]==0x010007a6 && !repeat(r[0],0x198234,r[14]));
                     }
+                    // Japan uses the emulator software-keyboard popup instead.
+                    R::active_title=R::Japan;
+                    assert(!K::Open(menu,1));
                     K::keyboard=saved;
                     R::active_title=title;
                 }
