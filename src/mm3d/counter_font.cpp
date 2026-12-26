@@ -245,22 +245,11 @@ int FindVariant(std::span<const std::uint8_t> tiled, int first, int end) {
     const auto hash = QCryptographicHash::hash(
         QByteArrayView(reinterpret_cast<const char*>(tiled.data()), tiled.size()),
         QCryptographicHash::Sha256).toHex();
-    // These Japanese sheets use the same cell rectangles as the first
-    // variant of each family. Keep the original controls and non-text art.
+    // The ACG Chinese translations use the same cell rectangles as the
+    // Japanese sheets. Keep the original controls and non-text art.
     if (FanText::Japanese()) {
         struct SheetKey { int variant; const char* digest; };
         constexpr SheetKey keys[] = {
-            {FileDetailFirst, "d79befdae1dfbcaea299eb07a3681b1a5327d55055c3a91987c07a512bed1f1c"},
-            {PictogramFirst, "4e7d90d627864b4145bf950c634346f455a6f42e7cf804a9b25e5ee64653e183"},
-            {HudClockFirst, "5f5c741fe8782378727ecae9e3be4322a17ef8e6eb373bd8535d594f9786435e"},
-            {WorldMapFirst, "70465609b183947d2c33548d71493a7e9c0ba65258bd8c6e77d02da817526b99"},
-            {NoPictureFirst, "593c520d84cb2414e94cb734bef8bba92aba5d35f301a528e0c4e13992ed7518"},
-            {MenuTitleFirst, "f1ac73a2828052546569c8a06b69481808abc04f706969b1a16b686b41a059f1"},
-            {MenuDayFirst, "ef5cab4c7542b80ba695a597d0146924b3bb118fbb8c77566f8513a401c6efb0"},
-            {PressStartFirst, "7ea28670868c2c8b5e730832eb5cf39fd44ff39a3d011aa5cd414668c1c5e5fe"},
-            {PerfectFirst, "704227f4dd8478209ea223daf0fb46454eba34f406d27373ae0107364ed67c09"},
-            // ACG Chinese translation of the Japanese layout textures. The
-            // artwork is the same geometry; only the lettering pixels differ.
             {FileDetailFirst, "100ca6a77d02976c25f235c551193b4a707fee964563ed7acf389136c50b606a"},
             {PictogramFirst, "82f51aff11d34307e154a60a4f08a7f1819462c69c2a3a692eef3a1cc28c60a4"},
             {HudClockFirst, "0ba2a261c7243291eae89590d8eb6ef3766074dd1a269e2a98fa568bc34f6734"},
@@ -269,6 +258,7 @@ int FindVariant(std::span<const std::uint8_t> tiled, int first, int end) {
             {MenuTitleFirst, "5f0fd2474fbbd2ac09c95cbe121070564576ce045479b53bbc48f03aa9acc276"},
             {MenuDayFirst, "45ceb09badad0ff9624c30123d847b37eec7f521ff2f6ee2499f867e031f9df0"},
             {PressStartFirst, "5917832812aa6976abec526e76124cc9c607f6801580e56db45f2e2161ed6fc7"},
+            {PerfectFirst, "704227f4dd8478209ea223daf0fb46454eba34f406d27373ae0107364ed67c09"},
         };
         for (const auto& key : keys)
             if (first <= key.variant && key.variant < end && hash == key.digest) return key.variant;

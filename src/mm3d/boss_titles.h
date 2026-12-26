@@ -21,7 +21,7 @@ inline constexpr std::array Cards{
     Card{0x2d515e8f7d24f82dULL, 0.50000000f, 0.53125000f, 1}, // goat_eues
     Card{0x19ba224402df0dc6ULL, 0.50000000f, 0.50000000f, 1}, // goat_eufr
     Card{0x1b9818c0d5a02fcaULL, 0.50000000f, 0.53125000f, 1}, // goat_euit
-    Card{0x548d25ac2b6b0925ULL, 0.50000000f, 0.50000000f, 1}, // goat_jp
+    Card{0x374d6f2f7c9ef4bbULL, 0.50000000f, 0.50000000f, 1}, // goat_jp (ACG Chinese)
     Card{0x7d1e8db09f9c6381ULL, 0.50195312f, 0.52343750f, 1}, // goat_usen
     Card{0x5614dcf32b781a2dULL, 0.50000000f, 0.52343750f, 1}, // goat_uses
     Card{0x2063192e32c274a3ULL, 0.50000000f, 0.48437500f, 2}, // gujorg_eude
@@ -29,7 +29,7 @@ inline constexpr std::array Cards{
     Card{0x2374329645581512ULL, 0.50195312f, 0.53125000f, 2}, // gujorg_eues
     Card{0x97947d29d431d535ULL, 0.49804688f, 0.49218750f, 2}, // gujorg_eufr
     Card{0x900d42eb291df9a2ULL, 0.50390625f, 0.48437500f, 2}, // gujorg_euit
-    Card{0x2a849d705c6d937bULL, 0.50781250f, 0.49218750f, 2}, // gujorg_jp
+    Card{0x523017ae146b1756ULL, 0.50781250f, 0.49218750f, 2}, // gujorg_jp (ACG Chinese)
     Card{0xe185e9181a5e0afaULL, 0.50000000f, 0.48437500f, 2}, // gujorg_usen
     Card{0x1e9d55a760c82a34ULL, 0.50390625f, 0.48437500f, 2}, // gujorg_uses
     Card{0x982300a7adb6634bULL, 0.50000000f, 0.44531250f, 5}, // majora_avatar_eude
@@ -37,28 +37,28 @@ inline constexpr std::array Cards{
     Card{0x29eb0b66701be112ULL, 0.50000000f, 0.53125000f, 5}, // majora_avatar_eues
     Card{0xc5da10bac32b9bcdULL, 0.50195312f, 0.44531250f, 5}, // majora_avatar_eufr
     Card{0xc28dde5a3fe60eb5ULL, 0.50097656f, 0.45312500f, 5}, // majora_avatar_euit
-    Card{0x45e7df0b271bd5ecULL, 0.50000000f, 0.50781250f, 5}, // majora_avatar_jp
+    Card{0xb2027f47b404d2e5ULL, 0.50000000f, 0.50781250f, 5}, // majora_avatar_jp (ACG Chinese)
     Card{0xa41d7647c8d2743dULL, 0.50000000f, 0.47656250f, 5}, // majora_avatar_uses
     Card{0xd25e9acc88967be6ULL, 0.50097656f, 0.44531250f, 6}, // majora_demon_eude
     Card{0xc7227c9fe4d2f8b6ULL, 0.50000000f, 0.45312500f, 6}, // majora_demon_euen
     Card{0x1d6bf92cee16edacULL, 0.50000000f, 0.41406250f, 6}, // majora_demon_eues
     Card{0xbcccba253eb2de5bULL, 0.50000000f, 0.44531250f, 6}, // majora_demon_eufr
     Card{0x420d7387bbfbf508ULL, 0.50000000f, 0.45312500f, 6}, // majora_demon_euit
-    Card{0x2fc69b5388ee6cccULL, 0.50000000f, 0.50781250f, 6}, // majora_demon_jp
+    Card{0x0a9ed78eda268669ULL, 0.50000000f, 0.50781250f, 6}, // majora_demon_jp (ACG Chinese)
     Card{0xc3b222a17fa28a18ULL, 0.50097656f, 0.44531250f, 6}, // majora_demon_uses
     Card{0xdb6b68c2e3d5840bULL, 0.50000000f, 0.44531250f, 4}, // majora_mask_eude
     Card{0x56e4d41ba66af067ULL, 0.50000000f, 0.45312500f, 4}, // majora_mask_euen
     Card{0xaa41646040032bd6ULL, 0.50097656f, 0.53125000f, 4}, // majora_mask_eues
     Card{0xf7e6b8a5ec137a5cULL, 0.50097656f, 0.44531250f, 4}, // majora_mask_eufr
     Card{0xb258ca27e73b2becULL, 0.50000000f, 0.44531250f, 4}, // majora_mask_euit
-    Card{0x28180be54ab557f7ULL, 0.50000000f, 0.50781250f, 4}, // majora_mask_jp
+    Card{0xaaf6882e11808c77ULL, 0.50000000f, 0.50781250f, 4}, // majora_mask_jp (ACG Chinese)
     Card{0xa6dd762d514f2d5cULL, 0.50097656f, 0.44531250f, 4}, // majora_mask_uses
     Card{0x5f646c29e0306beeULL, 0.50000000f, 0.53125000f, 0}, // odoruwa_eude
     Card{0xfa55d4e547517c53ULL, 0.50000000f, 0.52343750f, 0}, // odoruwa_euen
     Card{0x7d01c42f9afc4f1aULL, 0.50195312f, 0.53125000f, 0}, // odoruwa_eues
     Card{0xf2b186c9e0b7c5c9ULL, 0.50585938f, 0.50000000f, 0}, // odoruwa_eufr
     Card{0x9d0fdcd12be19e8cULL, 0.50195312f, 0.53125000f, 0}, // odoruwa_euit
-    Card{0x07bf4c6696106a0fULL, 0.50195312f, 0.50000000f, 0}, // odoruwa_jp
+    Card{0x149505c61971b128ULL, 0.50195312f, 0.50000000f, 0}, // odoruwa_jp (ACG Chinese)
     Card{0x0e71aa694a3f688eULL, 0.50000000f, 0.52343750f, 0}, // odoruwa_usen
     Card{0xe762b307762aa379ULL, 0.50000000f, 0.53125000f, 0}, // odoruwa_uses
     Card{0x506e202ebaef4951ULL, 0.50000000f, 0.53125000f, 3}, // twinmold_eude
@@ -66,17 +66,9 @@ inline constexpr std::array Cards{
     Card{0x5ca98f7f14d72796ULL, 0.50000000f, 0.53125000f, 3}, // twinmold_eues
     Card{0x980384338d367af4ULL, 0.50195312f, 0.49218750f, 3}, // twinmold_eufr
     Card{0x99ef23cdf450365aULL, 0.49218750f, 0.53125000f, 3}, // twinmold_euit
-    Card{0xc8fd0bb66b9dc3e0ULL, 0.50585938f, 0.49218750f, 3}, // twinmold_jp
+    Card{0x792f5ed61119210aULL, 0.50585938f, 0.49218750f, 3}, // twinmold_jp (ACG Chinese)
     Card{0xec472c30c8fbb368ULL, 0.49023438f, 0.52343750f, 3}, // twinmold_usen
     Card{0xb6508fbbca36514aULL, 0.50195312f, 0.52343750f, 3}, // twinmold_uses
-    // ACG Chinese re-lettered Japanese boss cards.
-    Card{0x149505c61971b128ULL, 0.50195312f, 0.50000000f, 0}, // odoruwa_jp_acg
-    Card{0x374d6f2f7c9ef4bbULL, 0.50000000f, 0.50000000f, 1}, // goat_jp_acg
-    Card{0x523017ae146b1756ULL, 0.50781250f, 0.49218750f, 2}, // gujorg_jp_acg
-    Card{0x792f5ed61119210aULL, 0.50585938f, 0.49218750f, 3}, // twinmold_jp_acg
-    Card{0xaaf6882e11808c77ULL, 0.50000000f, 0.50781250f, 4}, // majora_mask_jp_acg
-    Card{0xb2027f47b404d2e5ULL, 0.50000000f, 0.50781250f, 5}, // majora_avatar_jp_acg
-    Card{0x0a9ed78eda268669ULL, 0.50000000f, 0.50781250f, 6}, // majora_demon_jp_acg
 };
 
 struct Draw {

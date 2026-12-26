@@ -324,9 +324,9 @@ void RegionalBossTitles() {
     Check(!Fan::HasArtwork() && Fan::Boss(0) < 0, "stock cartridge and unknown texture");
     Check(Fan::BossScale(false,true,4.f)==0 && Fan::BossScale(true,false,4.f)==0,
           "stock cards when HD text or boss titles are off");
-    constexpr std::array japanese{0x07bf4c6696106a0fULL, 0x548d25ac2b6b0925ULL,
-        0x2a849d705c6d937bULL, 0xc8fd0bb66b9dc3e0ULL, 0x28180be54ab557f7ULL,
-        0x45e7df0b271bd5ecULL, 0x2fc69b5388ee6cccULL};
+    constexpr std::array japanese{0x149505c61971b128ULL, 0x374d6f2f7c9ef4bbULL,
+        0x523017ae146b1756ULL, 0x792f5ed61119210aULL, 0xaaf6882e11808c77ULL,
+        0xb2027f47b404d2e5ULL, 0x0a9ed78eda268669ULL};
     unsigned count=0;
     for (const auto& card : Boss::Cards) {
         const int index=Fan::Boss(card.hash);
@@ -464,12 +464,11 @@ void JapaneseArtwork(const QString& rom) {
         ++index;
     }
     struct Texture { Sheet kind; unsigned at, w, h, bpp; };
+    // ACG now owns the eight translated HUD sheets; this official fixture only
+    // covers the unchanged minigame lettering.
     constexpr Texture textures[] = {
-        {Sheet::FileDetails,0xaa629a4,512,256,4},{Sheet::MenuTitle,0xaae6bd8,512,128,1},
-        {Sheet::MenuDay,0xaaf6c20,128,32,1},{Sheet::Pictogram,0xab07cb0,256,128,2},
-        {Sheet::Countdown,0xab27dd0,128,128,1},{Sheet::HudClock,0xab2beb4,512,256,1},
-        {Sheet::Perfect,0xab6ea8c,256,64,1},{Sheet::NoPicture,0xab72cb8,512,256,1},
-        {Sheet::WorldMap,0xabb2d90,512,256,1},{Sheet::PressStart,0xac02efc,256,128,1}};
+        {Sheet::Countdown,0xab27dd0,128,128,1},
+        {Sheet::Perfect,0xab6ea8c,256,64,1}};
     for (auto [kind,at,w,h,bpp] : textures) {
         read(at,w*h*bpp);
         Check(Counter::Identify(kind,data)>=0,"Japanese texture recognition");

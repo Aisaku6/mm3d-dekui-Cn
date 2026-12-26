@@ -101,18 +101,13 @@ bool Glyphs(unsigned page, unsigned height, Pixels alpha, float scale) {
 }
 
 int JapaneseDawn(std::uint64_t hash, unsigned height) {
+    // ACG Chinese daytelop cards (the original Japanese hashes are replaced).
     constexpr std::array hashes{
-        0x84f17da773478f8cULL, 0xbd8f344f7022b632ULL, 0x8bd7ac29514fe1b6ULL,
-        0x7b883dbaaec08ef2ULL, 0x85a2712a2bddb0d5ULL, 0xaca8f2231f5e5997ULL,
-        0x8ca94b1c3c017403ULL};
-    // ACG Chinese re-lettered daytelop cards.
-    constexpr std::array acg_hashes{
         0x8adc35a24deac6fcULL, 0xba12e4a24c61eee0ULL, 0x95cb26c2f486e674ULL,
         0x7df9d14eec41f4ebULL, 0xf3cceac0921a00d4ULL, 0x37bbdf7b9785f05bULL,
         0xef17a72aa9d08319ULL};
     for (unsigned i = 0; i < hashes.size(); ++i)
-        if ((hash == hashes[i] || hash == acg_hashes[i]) && height == (i < 4 ? 64u : 32u))
-            return int(i);
+        if (hash == hashes[i] && height == (i < 4 ? 64u : 32u)) return int(i);
     return -1;
 }
 
