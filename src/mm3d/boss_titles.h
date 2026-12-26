@@ -69,6 +69,14 @@ inline constexpr std::array Cards{
     Card{0xc8fd0bb66b9dc3e0ULL, 0.50585938f, 0.49218750f, 3}, // twinmold_jp
     Card{0xec472c30c8fbb368ULL, 0.49023438f, 0.52343750f, 3}, // twinmold_usen
     Card{0xb6508fbbca36514aULL, 0.50195312f, 0.52343750f, 3}, // twinmold_uses
+    // ACG Chinese re-lettered Japanese boss cards.
+    Card{0x149505c61971b128ULL, 0.50195312f, 0.50000000f, 0}, // odoruwa_jp_acg
+    Card{0x374d6f2f7c9ef4bbULL, 0.50000000f, 0.50000000f, 1}, // goat_jp_acg
+    Card{0x523017ae146b1756ULL, 0.50781250f, 0.49218750f, 2}, // gujorg_jp_acg
+    Card{0x792f5ed61119210aULL, 0.50585938f, 0.49218750f, 3}, // twinmold_jp_acg
+    Card{0xaaf6882e11808c77ULL, 0.50000000f, 0.50781250f, 4}, // majora_mask_jp_acg
+    Card{0xb2027f47b404d2e5ULL, 0.50000000f, 0.50781250f, 5}, // majora_avatar_jp_acg
+    Card{0x0a9ed78eda268669ULL, 0.50000000f, 0.50781250f, 6}, // majora_demon_jp_acg
 };
 
 struct Draw {

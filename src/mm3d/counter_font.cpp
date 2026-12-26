@@ -259,6 +259,16 @@ int FindVariant(std::span<const std::uint8_t> tiled, int first, int end) {
             {MenuDayFirst, "ef5cab4c7542b80ba695a597d0146924b3bb118fbb8c77566f8513a401c6efb0"},
             {PressStartFirst, "7ea28670868c2c8b5e730832eb5cf39fd44ff39a3d011aa5cd414668c1c5e5fe"},
             {PerfectFirst, "704227f4dd8478209ea223daf0fb46454eba34f406d27373ae0107364ed67c09"},
+            // ACG Chinese translation of the Japanese layout textures. The
+            // artwork is the same geometry; only the lettering pixels differ.
+            {FileDetailFirst, "100ca6a77d02976c25f235c551193b4a707fee964563ed7acf389136c50b606a"},
+            {PictogramFirst, "82f51aff11d34307e154a60a4f08a7f1819462c69c2a3a692eef3a1cc28c60a4"},
+            {HudClockFirst, "0ba2a261c7243291eae89590d8eb6ef3766074dd1a269e2a98fa568bc34f6734"},
+            {WorldMapFirst, "fc1589ea1b22f76622be8e0c0468bb3420799c20c7551f04818b92684645b11e"},
+            {NoPictureFirst, "5ad78fb185dc072950d9e22199d480ab98f3e227f67989923c68c0513048cbc5"},
+            {MenuTitleFirst, "5f0fd2474fbbd2ac09c95cbe121070564576ce045479b53bbc48f03aa9acc276"},
+            {MenuDayFirst, "45ceb09badad0ff9624c30123d847b37eec7f521ff2f6ee2499f867e031f9df0"},
+            {PressStartFirst, "5917832812aa6976abec526e76124cc9c607f6801580e56db45f2e2161ed6fc7"},
         };
         for (const auto& key : keys)
             if (first <= key.variant && key.variant < end && hash == key.digest) return key.variant;
