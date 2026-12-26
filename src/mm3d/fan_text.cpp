@@ -20,8 +20,32 @@ bool Copy(const QImage& source, Pixels rgba, float scale, unsigned master,
           const QJsonArray& cells = {}, unsigned types = ~0u) {
     if (source.isNull()) return false;
     const auto at = [scale](int n) { return int(HDFont::PixelBoundary(n, scale)); };
-    const int w = at(source.width()/master), h = at(source.height()/master);
-    if (rgba.size() != size_t(w)*h*4) return false;
+    int w = 0, h = 0;
+    const auto fit = [&](unsigned candidate) {
+        if (!candidate || source.width() % int(candidate) || source.height() % int(candidate))
+            return false;
+        const int cw = at(source.width() / int(candidate));
+        const int ch = at(source.height() / int(candidate));
+        if (rgba.size() != size_t(cw) * ch * 4) return false;
+        w = cw;
+        h = ch;
+        return true;
+    };
+    // High-resolution packs have appeared with both 4x and 8x artwork (and
+    // the Dawn cards have also been supplied at 4x instead of 8x). Accept the
+    // matching scale instead of failing every upload forever; the artwork is
+    // still resampled to the requested destination size below.
+    if (!fit(master)) {
+        const unsigned alternatives[] = {master * 2u, master / 2u, master * 4u, master / 4u};
+        bool matched = false;
+        for (unsigned candidate : alternatives) {
+            if (fit(candidate)) {
+                matched = true;
+                break;
+            }
+        }
+        if (!matched) return false;
+    }
     const auto scaled = source.scaled(w, h, Qt::IgnoreAspectRatio, Qt::SmoothTransformation)
                               .convertToFormat(QImage::Format_RGBA8888);
     if (scaled.isNull()) return false;
