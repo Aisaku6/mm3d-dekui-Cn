@@ -37,7 +37,7 @@ def prepare(root, rom, patch=None, exheader=None, hud=None, in_place=False, upgr
         path = selected[entry['input']]
         if not path.is_file(): raise ValueError(f'Required {path.name} is missing. Extract the complete Dekui package again.')
         if hashlib.sha256(path.read_bytes()).hexdigest() != entry['input_sha256']:
-            version = 'v100' if japanese else 'v110'
+            version = 'v101' if japanese else 'v110'
             raise ValueError(f'{path.name} is not the supported version. Use the matching Restoration {version} standard-aiming patch and original HD HUD files, not already modified layouts.')
     with tempfile.TemporaryDirectory(prefix='.mm3d-inputs-',dir=root) as tmp:
         restoration=Path(tmp)

@@ -14,6 +14,7 @@ from stop_map_slides import patch as stop_slides
 from classic_owl_text import prepare as prepare_owl
 import clock_tower
 import european_dialogue
+import japanese_dialogue
 import single_screen_text as text
 from classic_localized_text import build as prepare_localized
 

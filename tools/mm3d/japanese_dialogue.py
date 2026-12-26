@@ -3,12 +3,21 @@ import hashlib
 import json
 import re
 import struct
+from pathlib import Path
 
 import classic_localized_text
 from localized_prices import CAPPED
 import single_screen_text as text
 
 ORIGINAL = 'e8d5ee49589bd2a33cdb3c22241870ddd4b1f8e0523915f49a2fe9532a0d76a0'
+_CONTROL_FILE = Path(__file__).resolve().parents[2] / 'resources/mm3d/text/japanese-controls.json'
+_RAW_CONTROLS = {
+    int(_key, 16): {
+        'standard': bytes.fromhex(_modes['standard']).decode('utf-16le'),
+        'stick': bytes.fromhex(_modes['stick']).decode('utf-16le'),
+    }
+    for _key, _modes in json.loads(_CONTROL_FILE.read_text(encoding='utf-8')).items()
+}
 CLASSIC = dict(choices=('是', '否'), pages=[
     '于此，尔可{Color:1}中断{Color:11}冒险（游戏），\n并将其{Color:1}记录（保存）{Color:11}下来。于铭刻着\n冒险记忆之名旁，光之身影将会显现。',
     '那便是待下次承接此记录之时，\n适于{Color:1}此地、此刻，以如今之姿{Color:11}，\n能够重新展开冒险的明证。',
@@ -29,66 +38,40 @@ def messages(data):
     return result
 
 
+def pad_original(data):
+    """Pad only the real ACG 09e3 base with Color:11 controls, keeping 09 replacement."""
+    data = bytearray(data)
+    for i in range(struct.unpack_from('<I', data, 8)[0]):
+        at = 16 + i * 20
+        mid, offset, size = struct.unpack_from('<H10xII', data, at)
+        if mid != 0x9e3:
+            continue
+        source = bytes(data[offset:offset+size]).decode('utf-16le')
+        prefix = '\x7f:\x0b' * 2
+        if source.startswith(prefix):
+            return bytes(data)
+        payload = (prefix + source).encode('utf-16le')
+        struct.pack_into('<II', data, at + 12, len(data), len(payload))
+        data.extend(payload)
+        data.extend(bytes(-len(data) % 4))
+        return bytes(data)
+    raise ValueError('Japanese 09e3 message missing')
+
+
 def render(tokens):
     return ''.join(t if isinstance(t, str) else '\x7f'+''.join(map(chr,t)) for t in tokens)
 
 
 def controls(mid, source, layout, mode):
-    start = '选择键' if mode & 1 else '开始键'
-    source = source.replace('开始键', start)
-    if not layout:
+    versions = _RAW_CONTROLS.get(mid)
+    if not versions:
         return source
-    select = '开始键' if mode & 1 else '选择键'
-    camera = '按下右摇杆' if layout == 2 else '{ZL}键'
-    menu = select + '打开菜单\n{L}・{R}选择'
-    pages = source.split('\x7f\x02')
-
-    def change(page, value, prefix='', suffix='\x7f1'):
-        old = pages[page]
-        left = old.index(prefix)+len(prefix) if prefix else 0
-        right = old.rindex(suffix)
-        pages[page] = old[:left]+render(text.markup(value))+old[right:]
-
-    delay = '\x7f)\n'
-    if mid == 0x3e:
-        change(0, menu+'查看地图。', delay)
-        change(1, '{Dpad}移动光标，\n选择楼层。{B}返回。')
-    elif mid == 0x43:
-        change(0, camera+'架起相机，\n{A}拍照。', delay)
-    elif mid == 0x4c:
-        change(1, '用十字键右拿起乐器，\n{A}・{X}・{Y}・{L}・{R}演奏，\n{B}停止。')
-    elif mid == 0x170d:
-        change(0, camera+'架起相机\n{A}拍照。只能保存一张', '\x7f\x01', '\x7f,')
-    elif mid == 0x78:
-        change(2, menu+'选择面具。')
-        change(3, '按十字键下戴上面具。\n再按一次可摘下面具。')
-    elif mid == 0xff:
-        change(0, '选择道具并按{A}确定。\n按{B}取消。', suffix='\x7f+')
-    elif mid == 0x26b:
-        change(1, menu+'选择道具。')
-        change(2, '{Stick}选择道具，\n{X}或{Y}设置。')
-        change(3, 'Ⅰ用{ZL}、Ⅱ用{ZR}设置。' if layout == 2 else
-               '要设置到Ⅰ和Ⅱ，\n按住{ZR}再按{X}或{Y}。')
-        change(4, '同样的操作就能使用。很简单吧？')
-    elif mid == 0x270:
-        change(1, menu+'选择收藏就能确认持有物。')
-    elif mid == 0x33f:
-        change(4, '{Color:1}事件笔记{Color:11}中选择事件，\n可以确认详细内容。')
-    elif mid == 0x9e3:
-        change(0, '照相机箱'+camera+'\n架起，{A}拍照。', '\x7f\x01', '\x7f)')
-    elif mid == 0xe9b:
-        change(0, '保存完毕。')
-    elif mid == 0x1bae:
-        change(0, '持有的卢比和部分\n道具会{Color:1}消失{Color:11}。', '\x7f\x01')
-    elif mid == 0x1d18:
-        change(1, '右下角的小地图\n'+('按下左摇杆' if layout == 2 else
-               '{ZR}+'+select)+'\n可以切换显示。')
-        change(2, menu+'查看地图。')
-    elif mid == 0x2056:
-        change(0, '想从上次保存处继续的话\n请结束游戏并重新启动，\n然后选择文件。')
-    elif mid == 0x575b:
-        change(0, '请输入名字', suffix='\x7f\0')
-    return '\x7f\x02'.join(pages)
+    value = versions['stick' if layout == 2 else 'standard']
+    # Verified 2.0 CN 09e3 row size is 150 bytes. The 2.1.0 PAL1 table
+    # switches the row to the variant's own size, so pad 09e3 to 150 bytes.
+    if mid == 0x9e3 and len(value) < 75:  # 150 bytes in UTF-16LE
+        value += '\0' * (75 - len(value))
+    return value
 
 
 def price(mid, source, meta, factor, spec):

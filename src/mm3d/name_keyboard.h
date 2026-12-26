@@ -337,6 +337,14 @@ inline void SetModifierLayout(ModifierLayout layout) {
 inline void Reset() { std::scoped_lock lock(mutex); keyboard={}; }
 inline View Snapshot() { std::scoped_lock lock(mutex); return keyboard.view; }
 inline bool Open(std::uint32_t owner,unsigned slot) {
+    // Chinese/Japanese builds use the emulator's software-keyboard popup; USA/EU
+    // keep the in-game keyboard (and the native tests keep their behavior).
+    const auto title = Region::active_title.load();
+    if (title != Region::USA && title != Region::Europe) {
+        (void)owner;
+        (void)slot;
+        return false;
+    }
     std::scoped_lock lock(mutex);
     if(!ready.load() || slot>=3) return false;
     keyboard={};keyboard.owner=owner;keyboard.slot=slot;
