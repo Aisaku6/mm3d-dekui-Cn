@@ -1072,6 +1072,7 @@ void NativeMenuRateChecks(const char* binary) {
         v.japanese=true;
         v.japan_page=0;
         v.focus=3;
+        v.name.fill(0);
         std::copy(japanese_initial.begin(),japanese_initial.end(),v.name.begin());
         v.length=japanese_initial.size();
         assert(v.japanese && v.Kana() && std::u16string_view(v.name.data())==u"リンク");
