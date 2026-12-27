@@ -6,43 +6,43 @@ Here are a few suggestions for the Japanese text
 
 ## prompt_text
 
-### 2. Confirm
+### Confirm
 
 けってい
 
-### 3. Select（“選択”itself is a noun，while “選択する”or“選ぶ”（えらぶ）are verbs）
+### Select（“選択”itself is a noun，while “選択する”or“選ぶ”（えらぶ）are verbs）
 
 えらぶ
 
-### 4. Choose
+### Choose
 
 えらぶ
 
-### 10. Zoom in(The wording くわしく / ぜんたい is taken from the original texture.)
+### Zoom in(The wording くわしく / ぜんたい is taken from the original texture.)
 
 くわしく
 
-### 11. Zoom out
+### Zoom out
 
 ぜんたい
 
-### 12. View schedule
+### View schedule
 
 よてい
 
-### 13. View events
+### View events
 
 じけん
 
-### 14. View map
+### View map
 
 マップ
 
-### 15. Set alarm
+### Set alarm
 
 アラーム
 
-### 18. Songs（“楽譜”=“sheet music”）
+### Songs（“楽譜”=“sheet music”）
 
 楽譜
 
