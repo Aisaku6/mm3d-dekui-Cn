@@ -21,9 +21,11 @@ Here are a few suggestions for the Japanese text
 
 ## Classic Saving Resume（form Unused Text）
 
-```約束の地に戻りし聖なる剣を持つ者よ
+約束の地に戻りし聖なる剣を持つ者よ
+
 再び{Color:1}冒険（ゲーム）{Color:11}を{Color:1}中断{Color:11}したければ
-```出会いの証を残した我に話しかけよ。{Timed:0}[END]
+
+出会いの証を残した我に話しかけよ。{Timed:0}[END]
 
 ## Classic Double Time（form the original N64 version）
 
