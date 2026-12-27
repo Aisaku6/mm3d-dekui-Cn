@@ -302,7 +302,7 @@ Here are a few suggestions for the Japanese text
 
 [ボンバーズ]に 入りたいんだろ？
 
-finish
+### finish
 # DekUI
 
 This is a mod to make Majora's Mask 3D fully functional on one screen. In fact, the bottom screen isn't even accessible.
