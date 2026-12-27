@@ -147,6 +147,6 @@ def variants(data, native, rows, add):
             # Japanese has three rows. The original choice block uses the last two.
             choices = source[source.index('\x7f\x01'):]
             for dest in TIMES:
-                value = render(text.markup('要推进到\n{Color:1}'+dest+'{Color:11}吗？'))
+                value = render(text.markup('要推进到{Color:1}'+dest+'{Color:11}吗？'))
                 records.append((meta,flags,(value+choices).encode('utf-16le')))
         add(mid, records)
