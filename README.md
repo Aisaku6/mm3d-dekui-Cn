@@ -1,3 +1,235 @@
+替换官方日版支持为汉化版支持，预览：https://www.bilibili.com/video/BV1JoyUzeERu/?spm_id_from=333.1387.upload.video_card.click&vd_source=f6c23cb400190e85ecb417d6db335e78
+自带改版中文高清字体以及dekui文本替换功能的文本汉化（操作提示等）
+Here are a few suggestions for the Japanese text
+# 09_Japanese text suggestion(prompt_text writen by me,others form the original N64 version or Unused Text of the N64 version)
+
+## prompt_text
+
+### 2. Confirm
+
+けってい
+
+### 3. Select（“選択”itself is a noun，while “選択する”or“選ぶ”（えらぶ）are verbs）
+
+えらぶ
+
+### 4. Choose
+
+えらぶ
+
+### 10. Zoom in(The wording くわしく / ぜんたい is taken from the original texture.)
+
+くわしく
+
+### 11. Zoom out
+
+ぜんたい
+
+### 12. View schedule
+
+よてい
+
+### 13. View events
+
+じけん
+
+### 14. View map
+
+マップ
+
+### 15. Set alarm
+
+アラーム
+
+### 18. Songs（“楽譜”=“sheet music”）
+
+楽譜
+
+## Classic Saving Resume（form Unused Text）
+
+約束の地に戻りし聖なる剣を持つ者よ
+再び{Color:1}冒険（ゲーム）{Color:11}を{Color:1}中断{Color:11}したければ
+出会いの証を残した我に話しかけよ。{Timed:0}[END]
+
+## Classic Double Time（form the original N64 version）
+
+### 1 Night of the 1st Day
+
+時を{Color:1}「最初の夜」{Color:11}まで進めますか？
+{Color:2}
+
+### 2 Dawn of the 2nd Day
+
+時を{Color:1}「次の日の朝」{Color:11}まで進めますか？
+{Color:2}
+
+### 3 Night of the 2nd Day
+
+時を{Color:1}「次の日の夜」{Color:11}まで進めますか？
+{Color:2}
+
+### 4 Dawn of the Final Day
+
+時を{Color:1}「最期の朝」{Color:11}まで進めますか？
+{Color:2}
+
+### 5 Night of the Final Day
+
+時を{Color:1}「最期の夜」{Color:11}まで進めますか？
+{Color:2}
+
+## Classic Bombers（form the original N64 version）
+
+### 0x0710
+
+{voice3}やるな！
+兄ちゃん、名前 なんて言うんだ？
+[PAGE]
+[{name}]か・・・
+[PAGE]
+よし、スタルキッドのヤツが
+オキテをやぶって
+最近、勝手な事ばかりしてるから
+[PAGE]
+かわりに、この[{name}]を
+今日から [ボンバーズ]の一員にする
+オマエら、モンクは ないな！
+
+### 0x0711
+
+ウイ～ッス！
+
+### 0x0715
+
+これは、ボンバーズの あかしの
+[団員手帳]だ
+よく、読んどけよ！
+
+### 0x0717
+
+{voice3}それじゃあ、オレたちの
+ヒミツの[暗号]を教える
+いいか？
+
+### 0x0718
+
+{voice1}暗号は[{code}]
+だぜ！
+しっかり、メモしな！
+
+### 0x071d
+
+{voice2}なんだよ、兄ちゃん！
+オレは今 吹き矢の練習で
+忙しいんだ！
+[PAGE]
+ジャマすんな！
+
+### 0x071e
+
+{voice1}よう、[{name}]の兄ちゃん
+団員手帳、書き込んでる？
+
+### 0x072f
+
+おい、兄ちゃん
+テストに 合格してないのに
+なんで、[暗号]を知ってるんだ？
+
+### 0x0730
+
+おい！兄ちゃん
+オマエ どうして、オレたちの
+[暗号]を知ってるんだ？
+
+### 0x0731
+
+ボンバーズじゃなきゃ
+あの [暗号]は 絶対に
+わからないんだ！
+[PAGE]
+いったい、どうして・・・・
+
+### 0x0732
+
+兄ちゃんは！
+
+### 0x0733
+
+{pause}{voice3}なかなか、やるな～！
+[PAGE]
+オレたちしか知らない [暗号]を
+調べあげるなんて たいしたもんだ
+気に入ったぜ！
+
+### 0x0734
+
+兄ちゃん、名前 なんて言うんだ？
+{pause}{name}か！
+[PAGE]
+よし、団員だった スタルキッドが
+オキテをやぶって
+勝手な事ばかりしてやがるから
+[PAGE]
+かわりに、この[{name}]を
+今日から [ボンバーズ]の一員に
+してやる
+
+### 0x0735
+
+チャット！ スタルキッドのヤツに
+「もう、オマエはお払い箱だ！」
+って、言っておけよな！
+[PAGE]
+最近、アイツ ナマイキなんだよ！
+
+### 0x073d
+
+兄ちゃん トシいくつ？
+この町の人じゃないよね？
+なんで、そんなカッコウしてるの？
+[PAGE]
+困ったことない？ ない？
+あったら、ボクたち ボンバーズに
+相談して！ 相談して！
+
+### 0x0753
+
+{voice3}いま、わったの 兄ちゃんか？
+スゲーな～！
+
+### 0x0754
+
+兄ちゃんなら 特別に
+オレたち [ボンバーズ]に
+入れてやっても いいよ！
+
+### 0x0755
+
+だけど、[ボンバーズ]に入るなら
+それなりのテストを
+受けてもらうよ！
+
+### 0x0757
+
+オレたち [５人]を [明日の朝]までに
+[全員] つかまえられたら
+暗号を 教えてやるよ！
+[PAGE]
+じゅんびは いいかい？
+
+### 0x0758
+
+{voice0}なんだよ 兄ちゃん
+そんな カッコウしてるけど
+たいしたことねーな！
+
+### 0x0759
+
+なんだ かんだいって
+[ボンバーズ]に 入りたいんだろ？
+
+finish
 # DekUI
 
 This is a mod to make Majora's Mask 3D fully functional on one screen. In fact, the bottom screen isn't even accessible.
