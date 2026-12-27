@@ -3,7 +3,7 @@
 自带高清字体（林瓶鱼大佬的中文高清字体的自改版）以及dekui文本替换功能的文本汉化（操作提示等）
 
 Here are a few suggestions for the Japanese text
-# Japanese text suggestion(prompt_text writen by me,others form the original N64 version or Unused Text of the N64 version)
+# Japanese text suggestion(prompt_text writen by me,others form the original N64 version or Unused Text of the N64 version，\n = line break)
 
 ## prompt_text
 
