@@ -301,6 +301,7 @@ Here are a few suggestions for the Japanese text
 なんだ かんだいって
 
 [ボンバーズ]に 入りたいんだろ？
+
 finish
 # DekUI
 
