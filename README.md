@@ -1,4 +1,4 @@
-替换官方日版支持为汉化版支持，预览：https://www.bilibili.com/video/BV1JoyUzeERu/?spm_id_from=333.1387.upload.video_card.click&vd_source=f6c23cb400190e85ecb417d6db335e78
+替换官方日版支持为汉化版支持，旧版预览：https://www.bilibili.com/video/BV1JoyUzeERu/?spm_id_from=333.1387.upload.video_card.click&vd_source=f6c23cb400190e85ecb417d6db335e78
 自带改版中文高清字体以及dekui文本替换功能的文本汉化（操作提示等）
 
 Here are a few suggestions for the Japanese text
