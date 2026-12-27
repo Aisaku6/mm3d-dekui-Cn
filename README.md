@@ -7,6 +7,10 @@ Here are a few suggestions for the Japanese text
 
 ## prompt_text
 
+###  Select（“選択”itself is a noun，while “選択する”or“選ぶ”（えらぶ）are verbs）
+
+えらぶ
+
 ### Zoom in(The wording くわしく / ぜんたい is taken from the original texture.)
 
 くわしく
