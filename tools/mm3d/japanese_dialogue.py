@@ -66,7 +66,10 @@ def controls(mid, source, layout, mode):
     versions = _RAW_CONTROLS.get(mid)
     if not versions:
         return source
-    value = versions['stick' if layout == 2 else 'standard']
+    key = 'stick' if layout == 2 else 'standard'
+    if mode & 1:
+        key += '_swap'
+    value = versions.get(key, versions['stick' if layout == 2 else 'standard'])
     # Verified 2.0 CN 09e3 row size is 150 bytes. The 2.1.0 PAL1 table
     # switches the row to the variant's own size, so pad 09e3 to 150 bytes.
     if mid == 0x9e3 and len(value) < 75:  # 150 bytes in UTF-16LE
