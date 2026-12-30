@@ -13,8 +13,8 @@ ORIGINAL = 'e8d5ee49589bd2a33cdb3c22241870ddd4b1f8e0523915f49a2fe9532a0d76a0'
 _CONTROL_FILE = Path(__file__).resolve().parents[2] / 'resources/mm3d/text/japanese-controls.json'
 _RAW_CONTROLS = {
     int(_key, 16): {
-        'standard': bytes.fromhex(_modes['standard']).decode('utf-16le'),
-        'stick': bytes.fromhex(_modes['stick']).decode('utf-16le'),
+        mode_name: bytes.fromhex(value).decode('utf-16le')
+        for mode_name, value in _modes.items()
     }
     for _key, _modes in json.loads(_CONTROL_FILE.read_text(encoding='utf-8')).items()
 }
